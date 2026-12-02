@@ -17,6 +17,8 @@ the bottom of this file.
 | Fedora Rawhide | `fedora-rawhide-x86_64`, `fedora-rawhide-aarch64` |
 | openSUSE Tumbleweed | `opensuse-tumbleweed-x86_64`, `opensuse-tumbleweed-aarch64` |
 
+[![Copr build status](https://copr.fedorainfracloud.org/coprs/ne0w0r1d/plasma-ion-china/package/plasma-ions-china/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/ne0w0r1d/plasma-ion-china/package/plasma-ions-china/)
+
 The chroot list lives in `copr/chroots.txt` and is the single source of truth for
 both the setup script and the GitHub Actions workflow.
 
