@@ -111,8 +111,13 @@ jobs:
       - name: Commit updated packaging metadata
         if: always() && steps.sync.outputs.changed == 'true' && (steps.srpm.outcome == 'skipped' || steps.submit.outcome == 'success')
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The job runs as root inside the container, but the workspace is
+          # owned by the host runner user. actions/checkout registers the
+          # safe.directory in a throwaway HOME, so it is gone by the time this
+          # step runs and git refuses to operate on the repository.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add plasma-ions-china.spec packaging/state.json
           git commit -m "chore: sync packaging (${{ steps.sync.outputs.summary }}) [skip ci]"
           git push origin "HEAD:${GITHUB_REF_NAME}" || {

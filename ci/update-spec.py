@@ -151,11 +151,39 @@ def latest_kde_stable() -> str:
 
 
 def fedora_plasma(release: str) -> str:
-    payload = json.loads(fetch_text(f"https://mdapi.fedoraproject.org/{release}/pkg/plasma-workspace"))
-    version = payload.get("version")
-    if not version:
-        raise RuntimeError(f"plasma-workspace has no version in Fedora {release}")
-    return str(version)
+    if release == "rawhide":
+        # Rawhide builds never reach Bodhi, so Koji/mdapi is the only source.
+        payload = json.loads(
+            fetch_text("https://mdapi.fedoraproject.org/rawhide/pkg/plasma-workspace")
+        )
+        version = payload.get("version")
+        if not version:
+            raise RuntimeError("plasma-workspace has no version in Fedora rawhide")
+        return str(version)
+
+    # mdapi can lag behind the real repositories (it kept reporting 6.8.1 for
+    # Fedora 45 after 6.8.4 had been built and pushed). Ask Bodhi for the
+    # release's plasma-workspace builds and take the newest version instead.
+    fedora_release = f"F{release.lstrip('fF')}"
+    payload = json.loads(
+        fetch_text(
+            "https://bodhi.fedoraproject.org/builds/"
+            f"?packages=plasma-workspace&releases={fedora_release}&rows_per_page=1000"
+        )
+    )
+    versions = [
+        match.group(1)
+        for build in payload.get("builds", [])
+        if (
+            match := re.match(
+                r"plasma-workspace-(\d+(?:\.\d+)+)-\d+\.fc\d+",
+                str(build.get("nvr", "")),
+            )
+        )
+    ]
+    if not versions:
+        raise RuntimeError(f"no plasma-workspace build for Fedora {release}")
+    return max(versions, key=version_key)
 
 
 def opensuse_plasma() -> str:
