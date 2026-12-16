@@ -1,9 +1,9 @@
-%global commit 1eab9d84bee91e771d56f9802915ddb6e59e2d3a
+%global commit 74d24dadbdc687532eab6305edaaa338af274ac6
 %global upstream_version 0.1.3
-# Source0 SHA256: 00734c9465dddea3162db1b6a61238cfc219d3f93cfe3e86dd69dc3bd029be17
+# Source0 SHA256: 60309a8b71ddc6a9ba05d2f7f1170b9fe32fbee1c54c9e9c03599871d27a8ad2
 
 Name:           plasma-ions-china
-Version:        0.1.3^20261125114345git1eab9d8
+Version:        0.1.3^20261216092002git74d24da
 # The Plasma version is supplied per chroot by CI, so packages built against
 # different Plasma ABI versions also get different NEVRs.
 Release:        %{?plasma_version}%{!?plasma_version:0.0.0}%{?dist}
