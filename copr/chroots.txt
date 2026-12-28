@@ -17,4 +17,4 @@ epel-10-aarch64
 epel-10-x86_64
 
 # openSUSE Leap
-opensuse-leap-16.1-x86_64
+# opensuse-leap-16.1-x86_64
