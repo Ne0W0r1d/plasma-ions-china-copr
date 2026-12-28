@@ -1,5 +1,7 @@
 # Plasma Ions China — COPR packaging
 
+<a href="https://copr.fedorainfracloud.org/coprs/ne0w0r1d/plasma-ion-china/package/plasma-ions-china/"><img src="https://copr.fedorainfracloud.org/coprs/ne0w0r1d/plasma-ion-china/package/plasma-ions-china/status_image/last_build.png" /></a>
+
 This repository contains the [COPR](https://copr.fedorainfracloud.org/) packaging for
 [arenekosreal/plasma-ions-china](https://github.com/arenekosreal/plasma-ions-china).
 Only the RPM spec, COPR metadata, README and license are kept here; the source
