@@ -13,8 +13,8 @@ opensuse-tumbleweed-aarch64
 opensuse-tumbleweed-x86_64
 
 # EPEL
-epel-10-aarch64
-epel-10-x86_64
+# epel-10-aarch64
+# epel-10-x86_64
 
 # openSUSE Leap
 # opensuse-leap-16.1-x86_64
